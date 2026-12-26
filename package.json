@@ -1,7 +1,7 @@
 {
   "name": "towline",
   "productName": "Towline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Encrypted remote help for Windows and Linux",
   "author": {
     "name": "Canyon Lake Labs",
