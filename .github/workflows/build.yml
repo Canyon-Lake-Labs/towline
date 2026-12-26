@@ -26,7 +26,7 @@ jobs:
       - name: Whole test with two apps (Windows, on the real desktop)
         if: runner.os == 'Windows'
         shell: bash
-        run: mkdir -p out/scaled && OUT="$PWD/out" node test/e2e.mjs && SCALE=1.5 ONLY=main OUT="$PWD/out/scaled" node test/e2e.mjs
+        run: mkdir -p out/scaled && OUT="$PWD/out" node test/e2e.mjs && node test/win-scale.js 150 && sleep 2 && ONLY=main OUT="$PWD/out/scaled" node test/e2e.mjs
       - run: npx electron-builder --publish never
       - name: Install it and start it (Windows)
         if: runner.os == 'Windows'

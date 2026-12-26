@@ -1,0 +1,21 @@
+name: Update by itself
+# Installs an older release on a new Windows and touches nothing: the newest one has to arrive on its own.
+on: { workflow_dispatch: { inputs: { from: { description: Older version, required: true } } } }
+permissions: { contents: read }
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - shell: pwsh
+        env: { FROM: "${{ inputs.from }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if ($env:FROM -notmatch '^\d+\.\d+\.\d+$') { throw 'version' }
+          $new = (gh release list -R $env:GITHUB_REPOSITORY --limit 1 --json tagName --jq '.[0].tagName').Substring(1); "from $env:FROM to $new"
+          gh release download "v$env:FROM" -R $env:GITHUB_REPOSITORY -p 'Towline-Setup-*.exe'
+          Start-Process "./Towline-Setup-$env:FROM.exe" -ArgumentList '/S' -Wait
+          $exe = "$env:LOCALAPPDATA/Programs/towline/Towline.exe"; function Ver { (Get-Item $exe -ErrorAction SilentlyContinue).VersionInfo.ProductVersion }; "installed: $(Ver)"
+          $t = Get-Date; Start-Process $exe
+          for ($i = 0; $i -lt 90; $i++) { Start-Sleep 2; if ((Ver) -like "$new*") { break } }
+          "after $([int]((Get-Date) - $t).TotalSeconds) s: $(Ver)"; if ((Ver) -notlike "$new*") { Get-Process | ? Name -match 'towline' | ft; throw 'did not update' }
+          Start-Sleep 15; $p = Get-Process Towline -ErrorAction SilentlyContinue; "running again: $($p.Count) processes"; if (!$p) { throw 'did not start again' }

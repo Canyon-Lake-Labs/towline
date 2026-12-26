@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// Only for the build machine: gives Windows a real 1920 x 1080 screen at the scaling asked for, as on most laptops. Usage: node test/win-scale.js 150
+'use strict';
+const koffi = require('koffi'), u = koffi.load('user32.dll'), STEPS = [100, 125, 150, 175, 200, 225, 250, 300], want = +process.argv[2];
+const dm = Buffer.alloc(220); dm.writeUInt16LE(220, 68); dm.writeUInt32LE(0x180000, 72); dm.writeUInt32LE(1920, 172); dm.writeUInt32LE(1080, 176); console.log('resolution', u.func('int __stdcall ChangeDisplaySettingsW(void *m, uint32_t f)')(dm, 0));
+const np = Buffer.alloc(4), nm = Buffer.alloc(4); console.log('sizes', u.func('int __stdcall GetDisplayConfigBufferSizes(uint32_t f, void *a, void *b)')(2, np, nm)); const paths = Buffer.alloc(72 * np.readUInt32LE()), modes = Buffer.alloc(64 * nm.readUInt32LE()); console.log('query', u.func('int __stdcall QueryDisplayConfig(uint32_t f, void *a, void *p, void *b, void *m, void *t)')(2, np, paths, nm, modes, null));
+const head = (type, size) => { const b = Buffer.alloc(size); b.writeInt32LE(type, 0); b.writeUInt32LE(size, 4); paths.copy(b, 8, 0, 12); return b; }, get = head(-3, 32); console.log('get', u.func('int __stdcall DisplayConfigGetDeviceInfo(void *p)')(get)); const [min, cur, max] = [20, 24, 28].map(o => get.readInt32LE(o)); console.log('scale now', STEPS[cur - min], 'most', STEPS[max - min]);
+const set = head(-4, 24); set.writeInt32LE(STEPS.indexOf(want) + min, 20); const r = u.func('int __stdcall DisplayConfigSetDeviceInfo(void *p)')(set); console.log('set', r); process.exit(r);
