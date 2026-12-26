@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
 // Copyright (c) 2026 Canyon Lake Labs.
 'use strict';
-const { app, BrowserWindow, BaseWindow, ipcMain, session, desktopCapturer, screen, clipboard, ClipboardItem, nativeImage, dialog, shell, safeStorage, globalShortcut, utilityProcess, powerSaveBlocker, Menu, Tray, net: enet } = require('electron');
+const { app, BrowserWindow, BaseWindow, View, ipcMain, session, desktopCapturer, screen, clipboard, ClipboardItem, nativeImage, dialog, shell, safeStorage, globalShortcut, utilityProcess, powerSaveBlocker, Menu, Tray, net: enet } = require('electron');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), net = require('node:net'), crypto = require('node:crypto'), { spawn, execFile } = require('node:child_process');
 const WebSocket = require('ws'), update = require('./update'), { Inbox, Outbox } = require('./files');
 const WIN = process.platform === 'win32', LINUX = process.platform === 'linux', WAYLAND = LINUX && (process.env.XDG_SESSION_TYPE === 'wayland' || !!process.env.WAYLAND_DISPLAY), VERSION = app.getVersion();
@@ -61,8 +61,8 @@ let host = null, helper = null, bar = null, edges = [], shot = null, blocker = n
 const GOLD = '#ffd21f', THICK = 5;
 function drawEdges() {
   const old = edges; edges = []; for (const d of screen.getAllDisplays()) { const { x, y, width: w, height: h } = d.bounds; for (const r of [[x, y, w, THICK], [x, y + h - THICK, w, THICK], [x, y, THICK, h], [x + w - THICK, y, THICK, h]]) {
-    const e = new BaseWindow({ x: r[0], y: r[1], width: r[2], height: r[3], frame: false, backgroundColor: GOLD, focusable: false, skipTaskbar: true, resizable: false, movable: false, minimizable: false, maximizable: false, closable: false, hasShadow: false, roundedCorners: false, thickFrame: false, alwaysOnTop: true, show: false, type: LINUX ? 'notification' : undefined });
-    e.setBounds({ x: r[0], y: r[1], width: r[2], height: r[3] }); e.setAlwaysOnTop(true, 'screen-saver'); e.setIgnoreMouseEvents(true); if (WIN) e.setShape([{ x: 0, y: 0, width: r[2], height: r[3] }]);   /* Windows makes no window thinner than about 35 pixels, so it is cut */ if (!LINUX) e.setVisibleOnAllWorkspaces(true); e.showInactive(); edges.push(e); } }
+    const e = new BaseWindow({ x: r[0], y: r[1], width: r[2], height: r[3], frame: false, ...(WIN ? { transparent: true, backgroundColor: '#00000000' } : { backgroundColor: GOLD }), focusable: false, skipTaskbar: true, resizable: false, movable: false, minimizable: false, maximizable: false, closable: false, hasShadow: false, roundedCorners: false, thickFrame: false, alwaysOnTop: true, show: false, type: LINUX ? 'notification' : undefined });
+    e.setBounds({ x: r[0], y: r[1], width: r[2], height: r[3] }); e.setAlwaysOnTop(true, 'screen-saver'); e.setIgnoreMouseEvents(true); if (WIN) { const v = new View(); v.setBackgroundColor(GOLD); v.setBounds({ x: 0, y: 0, width: r[2], height: r[3] }); e.contentView.addChildView(v); }   /* Windows makes no window thinner than about 35 pixels: the rest of it is clear, and clicks go through */ if (!LINUX) e.setVisibleOnAllWorkspaces(true); e.showInactive(); edges.push(e); } }
   for (const e of old) e.destroy();
 }
 // Nothing may cover the border or the bar for long, and nobody may drag the bar out of sight.
