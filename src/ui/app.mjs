@@ -81,7 +81,9 @@ async function build() {
 }
 async function offer(restart) { const c = C; if (!c?.pc) return; codecs(); const o = await c.pc.createOffer({ iceRestart: !!restart }); await c.pc.setLocalDescription(o); sealed({ k: 'sdp', d: c.pc.localDescription.toJSON() }); await quality(); }
 function codecs() { const c = C, t = c.pc.getTransceivers().find(t => t.sender === c.sender), all = RTCRtpSender.getCapabilities('video').codecs, want = c.q.codec === 'auto' ? ['H264', 'VP9', 'VP8', 'AV1'] : [c.q.codec, 'H264', 'VP8', 'VP9', 'AV1'], rank = x => { const i = want.indexOf(x.mimeType.split('/')[1]); return i < 0 ? 99 : i; }; t.setCodecPreferences([...all].sort((a, b) => rank(a) - rank(b))); }
-async function quality() {
+// One change after the other: otherwise an older one may finish last and win.
+const quality = () => { const c = C; return c.qq = (c.qq || Promise.resolve()).catch(() => {}).then(() => C === c ? setQuality() : null); };
+async function setQuality() {
   const c = C, q = c.q, v = c.sender.track, h = v.getSettings().height || 1080, th = q.height || h, sc = Math.max(1, h / th), out = h / sc; const p = c.sender.getParameters(); if (!p.encodings?.length) return;
   p.encodings[0].scaleResolutionDownBy = sc; p.encodings[0].maxFramerate = q.fps; p.encodings[0].maxBitrate = Math.round(q.mbps ? q.mbps * 1e6 : Math.min(40e6, 8e6 * (out / 720) ** 1.4 * (q.fps / 60) ** .7)); p.encodings[0].priority = p.encodings[0].networkPriority = 'high'; p.degradationPreference = q.look === 'motion' ? 'maintain-framerate' : 'maintain-resolution'; v.contentHint = q.look; await c.sender.setParameters(p); await v.applyConstraints({ frameRate: { max: q.fps } }).catch(() => {});
 }
