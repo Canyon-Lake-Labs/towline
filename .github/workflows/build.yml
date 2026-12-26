@@ -1,0 +1,44 @@
+name: Build
+on: { push: { branches: [main], tags: ['v*'] }, pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  app:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-24.04, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run bundle
+      - name: Whole test with two apps (Linux, in the sealed container)
+        if: runner.os == 'Linux'
+        run: |
+          docker build -q -t towline:test test && docker network create --internal towline-in && mkdir -p out && chmod 777 out
+          docker run --rm --network towline-in --shm-size 1g -v "$PWD:/app:ro" -v "$PWD/out:/out" towline:test sh /app/test/box.sh
+      - name: Whole test with two apps (Windows, on the real desktop)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: mkdir -p out && OUT="$PWD/out" node test/e2e.mjs
+      - run: npx electron-builder --publish never
+      - name: Install it and start it (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $s = Get-ChildItem dist/Towline-Setup-*.exe; Start-Process $s.FullName -ArgumentList '/S' -Wait
+          $e = "$env:LOCALAPPDATA/Programs/towline/Towline.exe"; if (!(Test-Path $e)) { throw 'not installed' }
+          $env:TOWLINE_SMOKE = '1'; $p = Start-Process $e -PassThru -Wait -RedirectStandardOutput smoke.txt; Get-Content smoke.txt; if ($p.ExitCode -ne 0) { throw "exit $($p.ExitCode)" }
+      - name: Start it (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb >/dev/null; chmod +x dist/*.AppImage
+          TOWLINE_SMOKE=1 APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a dist/*.AppImage --no-sandbox | tee smoke.txt; grep SMOKE smoke.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: { name: "towline-${{ runner.os }}", path: "dist/Towline-*\nout/*.png\n", retention-days: 14 }

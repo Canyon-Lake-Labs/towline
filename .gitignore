@@ -1,0 +1,6 @@
+node_modules/
+dist/
+src/ui/app.js
+server/data/
+*.key
+out/

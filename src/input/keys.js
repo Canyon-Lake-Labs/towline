@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// Copyright (c) 2026 Canyon Lake Labs.
+// KeyboardEvent.code -> [Linux evdev code, Windows scan code, extended]. The main block is the same number in both.
+'use strict';
+const K = {}, row = (from, list) => list.split(' ').forEach((c, i) => { K[c] = [from + i, from + i, 0]; });
+row(1, 'Escape Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal Backspace Tab KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight Enter ControlLeft KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote Backquote ShiftLeft Backslash KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash ShiftRight NumpadMultiply AltLeft Space CapsLock F1 F2 F3 F4 F5 F6 F7 F8 F9 F10');
+row(71, 'Numpad7 Numpad8 Numpad9 NumpadSubtract Numpad4 Numpad5 Numpad6 NumpadAdd Numpad1 Numpad2 Numpad3 Numpad0 NumpadDecimal');
+Object.assign(K, { NumLock: [69, 0x45, 1], ScrollLock: [70, 0x46, 0], IntlBackslash: [86, 0x56, 0], F11: [87, 0x57, 0], F12: [88, 0x58, 0], IntlRo: [89, 0x73, 0], IntlYen: [124, 0x7d, 0], Convert: [92, 0x79, 0], NonConvert: [94, 0x7b, 0], KanaMode: [93, 0x70, 0], NumpadEnter: [96, 0x1c, 1], ControlRight: [97, 0x1d, 1], NumpadDivide: [98, 0x35, 1], PrintScreen: [99, 0x37, 1], AltRight: [100, 0x38, 1], Home: [102, 0x47, 1], ArrowUp: [103, 0x48, 1], PageUp: [104, 0x49, 1], ArrowLeft: [105, 0x4b, 1], ArrowRight: [106, 0x4d, 1], End: [107, 0x4f, 1], ArrowDown: [108, 0x50, 1], PageDown: [109, 0x51, 1], Insert: [110, 0x52, 1], Delete: [111, 0x53, 1], AudioVolumeMute: [113, 0x20, 1], AudioVolumeDown: [114, 0x2e, 1], AudioVolumeUp: [115, 0x30, 1], Pause: [119, 0x45, 0], MetaLeft: [125, 0x5b, 1], MetaRight: [126, 0x5c, 1], ContextMenu: [127, 0x5d, 1], MediaPlayPause: [164, 0x22, 1], MediaTrackNext: [163, 0x19, 1], MediaTrackPrevious: [165, 0x10, 1] });
+module.exports = K;

@@ -1,0 +1,94 @@
+SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+
+CANYON LAKE LABS RECIPROCAL LICENSE, NETWORK TRIGGER (CLL-RCP-NET-A3C-1.0)
+
+Copyright (c) 2026 Canyon Lake Labs.
+
+1. DEFINITIONS
+
+The Work means the repository, source tree, binary image, asset bundle, or
+documentation that carries or references this license, under the title Canyon
+Lake Labs publishes for it where a title is given. It does not include
+Third-Party Components.
+
+A Modified Work is the Work with any edit, addition, or removal, and any work
+that combines the Work with other code into one program, library, or binary
+image. Complete Corresponding Source is all source code, build scripts, and
+interface definitions needed to build, install, and run the Modified Work,
+except Third-Party Components and system tools that normally ship with the
+platform. Remote Users are people who interact with a Modified Work through a
+computer network, even if no copy is transferred to them.
+
+2. GRANT
+
+You may use, copy, edit, and distribute the Work and any Modified Work, for any
+purpose including commercial use, subject to section 3. Private use and editing
+carry no obligation until you distribute or run it for Remote Users.
+
+3. RECIPROCITY ON DISTRIBUTION
+
+When you distribute a binary or a Modified Work, you must:
+
+  (a) provide Complete Corresponding Source of what you distribute, with the
+      binary or by a written offer valid for three years, at no more than the
+      cost of copying;
+
+  (b) license that source, and everything in the Modified Work that Canyon Lake
+      Labs or you own, under CLL-RCP-NET-A3C-1.0 and no other terms;
+
+  (c) keep every copyright, provenance, and license notice, mark your edits,
+      and include a copy of this license; and
+
+  (d) not add any term that further restricts what recipients may do under this
+      license.
+
+4. RECIPROCITY ON NETWORK USE
+
+If you operate a Modified Work so that Remote Users interact with it, you must
+offer all of those users Complete Corresponding Source of the version they
+interact with, free of charge, by a prominent link or notice in the interface
+or by another standard network method, under CLL-RCP-NET-A3C-1.0. The offer
+must stay available for as long as you operate that version and for three years
+after. Running the unmodified Work for Remote Users carries no source
+obligation.
+
+5. BOUNDARIES
+
+Separate programs that talk to the Work only across a process boundary, such as
+pipes, sockets, files, or a command line, and that are not built into the same
+binary image, are not a Modified Work. Their source need not be offered.
+Third-Party Components stay outside sections 3 and 4 and keep their own
+upstream terms.
+
+6. TERMINATION
+
+If you breach section 3 or 4, your rights end. They return if you cure the
+breach within 30 days after you learn of it, unless it is a repeat breach.
+People who got copies from you keep their rights as long as they follow this
+license.
+
+7. NO ENDORSEMENT
+
+No permission is granted to use Canyon Lake Labs names, logos, or other marks,
+except the truthful credit lines this license requires. Do not use them to
+state or imply endorsement, sponsorship, or official origin.
+
+8. THIRD-PARTY COMPONENTS
+
+This license covers only material owned by Canyon Lake Labs. Third-Party
+Components are code, assets, or other material in or distributed with the Work
+that Canyon Lake Labs does not own, or that carries its own upstream license or
+copyright notice. Each Third-Party Component remains governed solely by its own
+upstream license and copyright notices. Nothing here relicenses it, restricts
+rights you hold under it, or grants rights in it. If this license and an
+upstream license conflict as to a Third-Party Component, the upstream license
+controls for that component.
+
+9. NO WARRANTY; NO LIABILITY
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND
+NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY LAW, CANYON LAKE LABS AND
+ITS CONTRIBUTORS ARE NOT LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY,
+WHETHER IN CONTRACT, TORT, OR OTHERWISE, ARISING FROM OR RELATED TO THE WORK OR
+ITS USE.
