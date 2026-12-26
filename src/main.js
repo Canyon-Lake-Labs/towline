@@ -62,7 +62,7 @@ const GOLD = '#ffd21f', THICK = 5;
 function drawEdges() {
   const old = edges; edges = []; for (const d of screen.getAllDisplays()) { const { x, y, width: w, height: h } = d.bounds; for (const r of [[x, y, w, THICK], [x, y + h - THICK, w, THICK], [x, y, THICK, h], [x + w - THICK, y, THICK, h]]) {
     const e = new BaseWindow({ x: r[0], y: r[1], width: r[2], height: r[3], frame: false, backgroundColor: GOLD, focusable: false, skipTaskbar: true, resizable: false, movable: false, minimizable: false, maximizable: false, closable: false, hasShadow: false, roundedCorners: false, thickFrame: false, alwaysOnTop: true, show: false, type: LINUX ? 'notification' : undefined });
-    e.setBounds({ x: r[0], y: r[1], width: r[2], height: r[3] }); e.setAlwaysOnTop(true, 'screen-saver'); e.setIgnoreMouseEvents(true); if (!LINUX) e.setVisibleOnAllWorkspaces(true); e.showInactive(); edges.push(e); } }
+    e.setBounds({ x: r[0], y: r[1], width: r[2], height: r[3] }); e.setAlwaysOnTop(true, 'screen-saver'); e.setIgnoreMouseEvents(true); if (WIN) e.setShape([{ x: 0, y: 0, width: r[2], height: r[3] }]);   /* Windows makes no window thinner than about 35 pixels, so it is cut */ if (!LINUX) e.setVisibleOnAllWorkspaces(true); e.showInactive(); edges.push(e); } }
   for (const e of old) e.destroy();
 }
 // Nothing may cover the border or the bar for long, and nobody may drag the bar out of sight.
