@@ -5,14 +5,6 @@
 
 Towline was an Electron app for encrypted remote help on Windows and Linux: see a friend's screen, use their mouse and keyboard, copy and paste, chat, and send files. It was originally built for a specific use case and is preserved here as an archival release so anyone can read how it worked, fork it, or self-host their own instance.
 
-## Adopt / Ownership Transfer
-
-Towline is no longer maintained or hosted by Canyon Lake Labs. Its live servers are offline, and sensitive data and credentials have been stripped.
-
-Anyone willing to take over the project is welcome to adopt it for free: email **support@canyonlakelabs.com** to request a repository/ownership transfer at zero fee. Full copyright transfers are subject to a quick written handoff and exclude Canyon Lake Labs trademarks and branding.
-
-You do not need to wait for an email to use the code. The public repository is released under CLL-PD0-A3C-1.0, so you can fork or self-host immediately: <https://github.com/Canyon-Lake-Labs/towline>.
-
 ## How the client and server worked
 
 **Client (`src/`):** The Windows/Linux desktop app is an Electron application. `src/main.js` owns the app lifecycle, settings, account token, WebSocket connection to the meeting server, and native screen/input/file integration. `src/ui/` contains the HTML/CSS/JavaScript interface and the WebRTC peer connection; `src/input/` contains the platform mouse and keyboard drivers; `src/shared/pake.mjs` implements the CPace password-authenticated handshake; `src/files.js` handles file and folder transfer; and `src/update.js` verifies signed updates.
