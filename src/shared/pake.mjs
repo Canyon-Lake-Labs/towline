@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 // Copyright (c) 2026 Canyon Lake Labs.
 // The connection code becomes a strong shared key without ever being sent.
 // CPace (draft-irtf-cfrg-cpace-21), suite CPACE-RISTR255-SHA512, initiator/responder, with key confirmation.

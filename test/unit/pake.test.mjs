@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 // Copyright (c) 2026 Canyon Lake Labs.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 import * as p from '../../src/shared/pake.mjs';

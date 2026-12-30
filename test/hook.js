@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 // Only for the tests, never packaged: lets test/e2e.mjs look into the running app and click its buttons.
 'use strict';
 const http = require('node:http'), { BrowserWindow, clipboard, ClipboardItem, nativeImage, screen, desktopCapturer } = require('electron');

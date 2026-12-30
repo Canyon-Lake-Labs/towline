@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 // Copyright (c) 2026 Canyon Lake Labs.
 // Updates: the newest version is looked up, downloaded, checked and installed.
 // The list of files is signed with Canyon Lake Labs' own key. Someone who takes over the GitHub account still can't push an update.

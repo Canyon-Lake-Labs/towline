@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 'use strict';
 const app = document.getElementById('app'), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k.flat(9).filter(x => x != null)); return e; }, full = t => new Date(t * 1000).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 async function api(p, body) { let r, d; try { r = await fetch(p, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Towline': '1' }, body: JSON.stringify(body) } : {}); d = await r.json(); } catch { throw new Error('The server can’t be reached.'); } if (!r.ok) throw Object.assign(new Error(d.text), { code: d.error }); return d; }

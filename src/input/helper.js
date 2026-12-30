@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 // Copyright (c) 2026 Canyon Lake Labs.
 // Moves the mouse and presses keys, in a process of its own. One small driver per system; macOS will be one more.
 // Whatever is held down is let go when the session ends, when nothing is heard for a while, and when this process ends.

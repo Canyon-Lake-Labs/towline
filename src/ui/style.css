@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0 */
+/* SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0 */
 :root{--bg:#14171c;--card:#1e2229;--ink:#f1f3f6;--soft:#aab2bf;--line:#363d48;--gold:#ffd21f;--goldink:#231c00;--bad:#b3261e;--badink:#ff9d94;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI","Noto Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;user-select:none}[hidden]{display:none!important}:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
 h1{font-size:23px;margin:10px 0 4px;line-height:1.25}h2{font-size:18px;margin:0 0 6px}h3{font-size:14px;margin:0 0 4px;color:var(--soft)}p{margin:0 0 12px}.soft,.card>p,.card form>p{color:var(--soft)}.gap{flex:1}

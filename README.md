@@ -1,59 +1,62 @@
 # Towline
 
-Encrypted remote help for Windows and Linux. See a friend's screen, use their mouse and keyboard, copy and paste between the two computers, and send files.
+> [!IMPORTANT]
+> **Archived and sunset.** Towline has been sunset and is no longer maintained or hosted by Canyon Lake Labs. Its live servers are offline, and sensitive data and credentials have been stripped from this release. The source code and architecture are released into the public domain under the Canyon Lake Labs Public Dedication ([CLL-PD0-A3C-1.0](LICENSE)). See [`/sunset`](server/web/sunset.html) for the public sunset notice.
 
-> **Alpha.** Nobody outside Canyon Lake Labs has reviewed the security yet. macOS is planned.
+Towline was an Electron app for encrypted remote help on Windows and Linux: see a friend's screen, use their mouse and keyboard, copy and paste, chat, and send files. It was originally built for a specific use case and is preserved here as an archival release so anyone can read how it worked, fork it, or self-host their own instance.
 
-![A friend's screen with the yellow border and the bar that says who is connected](server/web/app.png)
+## Adopt / Ownership Transfer
 
-Download and accounts: **https://towline.canyonlakelabs.com** (new accounts need an invite code).
+Towline is no longer maintained or hosted by Canyon Lake Labs. Its live servers are offline, and sensitive data and credentials have been stripped.
 
-## Nobody gets in quietly
+Anyone willing to take over the project is welcome to adopt it for free: email **support@canyonlakelabs.com** to request a repository/ownership transfer at zero fee. Full copyright transfers are subject to a quick written handoff and exclude Canyon Lake Labs trademarks and branding.
 
-* The person at the computer allows every connection. There is no unattended access, no password for later, and no hidden mode.
-* A yellow border stays around the screen for as long as someone is connected.
-* A bar at the top right says `<name> <email> Is Connected!`, with **Pause Control** and **Disconnect**. Ctrl + Alt + Shift + Q disconnects too.
-* Mouse and keyboard are only passed on while that bar is there.
+You do not need to wait for an email to use the code. The public repository is released under CLL-PD0-A3C-1.0, so you can fork or self-host immediately: <https://github.com/Canyon-Lake-Labs/towline>.
 
-## What it does
+## How the client and server worked
 
-* 720p at 60 frames per second to start with; 540p to the full size, 15 to 60 frames; H.264, VP9, AV1 or VP8
-* Clipboard in both directions (text and pictures), files and folders by drag and drop, chat, screenshots, several screens, sound from Windows computers
-* A direct connection where possible, and a relay where not
-* Updates install by themselves, and only when they are signed
+**Client (`src/`):** The Windows/Linux desktop app is an Electron application. `src/main.js` owns the app lifecycle, settings, account token, WebSocket connection to the meeting server, and native screen/input/file integration. `src/ui/` contains the HTML/CSS/JavaScript interface and the WebRTC peer connection; `src/input/` contains the platform mouse and keyboard drivers; `src/shared/pake.mjs` implements the CPace password-authenticated handshake; `src/files.js` handles file and folder transfer; and `src/update.js` verifies signed updates.
 
-## How it is protected
+Connections are end-to-end encrypted. An eight-character connection code is fed into CPace, and the resulting key authenticates the WebRTC setup. Screen video, audio, mouse/keyboard input, clipboard, chat, and files then travel over WebRTC DTLS-SRTP and data channels. The server brokers accounts and signaling and can forward encrypted relay traffic, but it never learns the connection code or sees the screen, input, clipboard, or files.
 
-The eight-sign code goes into [CPace](https://datatracker.ietf.org/doc/draft-irtf-cfrg-cpace/), so the server never learns it and a wrong guess costs one of five tries. The key from CPace encrypts the set-up of a [WebRTC](https://www.w3.org/TR/webrtc/) connection, whose DTLS-SRTP and data channels carry everything else. The server therefore can't swap keys and read along; the relay sees only encrypted data. [The security page](https://towline.canyonlakelabs.com/security) says what the server does know.
+**Server (`server/`):** A single Node.js 22+ process (`server/server.js`) provides the HTTP website and admin panel, account/invite/token API, SQLite storage via `node:sqlite`, a WebSocket meeting point at `/ws`, and an optional TURN-over-WebSocket relay door at `/relay` that forwards opaque encrypted bytes to coturn. Static public pages live in `server/web/` and the admin panel lives in `server/admin/`. Server configuration is read from environment variables documented in `.env.example` and at the top of `server/server.js`.
 
-## What it can't do
+## Self-hosting a fork
 
-* **Windows:** the dimmed “Do you want to allow this app to make changes?” question has to be answered by the person at the computer. Windows that run as administrator need Towline to run as administrator too (a button on the first page).
-* **Windows:** the installer has no paid certificate yet, so SmartScreen warns.
-* **Linux with Wayland:** screen and control go through the desktop's own permission windows. Control there is new and not tested on every desktop.
-* **Linux:** the sound of the computer that gets help is not sent.
+Requirements: Node.js 22 or newer. Optional: coturn for relay support, and an HTTPS reverse proxy or tunnel in front of the server.
 
-## Build it
+1. **Configure the server.** Copy `.env.example` to `.env` and fill in your own values (hostnames, data directory, and optional TURN settings). Never commit `.env` or runtime data.
 
-    npm ci
-    npm test            # crypto (with the draft's official test vectors), files, updates, server
-    npm run e2e         # two whole apps and a server on this computer (Linux: needs xvfb and openbox)
-    npm start
-    npm run dist
+2. **Start the server.**
 
-Your own server: `TOWLINE_DATA=/some/folder node server/server.js`, then `node server/server.js invite admin` for the first account. `server/server.js` lists the settings at its top. Put it behind HTTPS and set its address under Settings, Your own server.
+   ```sh
+   npm ci
+   node --env-file=.env server/server.js
+   ```
 
-| Folder | What is in it |
-|---|---|
-| `src/shared` | the handshake and the sealed messages |
-| `src/ui` | everything that is seen, and the WebRTC part |
-| `src/input` | mouse and keyboard, one driver per system (a macOS driver goes here) |
-| `server` | accounts, meeting point, relay door, website, admin panel |
+   The SQLite database is created inside `TOWLINE_DATA`. Create the first admin invite with:
 
-## Thanks
+   ```sh
+   node --env-file=.env server/server.js invite admin
+   ```
 
-Ideas and lessons, but no code, came from [RustDesk](https://github.com/rustdesk/rustdesk), [MeshCentral](https://github.com/Ylianster/MeshCentral), [Sunshine](https://github.com/LizardByte/Sunshine), [Moonlight](https://github.com/moonlight-stream/moonlight-qt), [Input Leap](https://github.com/input-leap/input-leap) and [Magic Wormhole](https://github.com/magic-wormhole/magic-wormhole). The parts Towline is built with are in [THIRD-PARTY.md](THIRD-PARTY.md). Towline has no connection with AnyDesk or RustDesk.
+   New accounts require an invite by default. Put the server behind HTTPS, set `TOWLINE_HTTPS=1`, and proxy WebSockets for `/ws` (and `/relay` if using a TURN relay).
+
+3. **Build or run the client.**
+
+   ```sh
+   npm ci
+   npm test
+   npm start
+   npm run dist
+   ```
+
+   In the app, point **Settings → Your own server** at your instance (or change the default server URL in `src/main.js`). Official update signatures use the key in `src/update.pub`; self-hosted forks should disable official updates or provide their own signing key.
+
+## Third-party dependencies
+
+Third-party dependencies, fonts, and assets remain under their own upstream licenses and copyright notices. They are not relicensed by CLL-PD0-A3C-1.0. See [THIRD-PARTY.md](THIRD-PARTY.md), `package-lock.json`, and `server/web/inter-OFL.txt` for details.
 
 ## License
 
-[CLL Reciprocal License, network trigger](LICENSE) (`LicenseRef-CLL-RCP-NET-A3C-1.0`), Copyright (c) 2026 Canyon Lake Labs. It is a source-available license by Canyon Lake Labs and has not been approved by the OSI.
+Source code and architecture in this repository are dedicated to the public domain under the **Canyon Lake Labs Public Dedication (CLL-PD0-A3C-1.0)**; see [LICENSE](LICENSE) and <https://licenses.canyonlakelabs.com/text/LICENSE-CLL-PD0-A3C-1.0.txt>. The work is provided "as is", without warranty. The Towline name and Canyon Lake Labs marks are not granted for official impersonation or to imply endorsement; forks should say they are modified.

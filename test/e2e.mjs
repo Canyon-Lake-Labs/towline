@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 // Two whole apps and the server on this computer. Linux: each app has a screen of its own (Xvfb). Windows: both share the desktop.
 import { spawn, execFileSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import crypto from 'node:crypto'; import { createRequire } from 'node:module';
 const WIN = process.platform === 'win32', T = fs.mkdtempSync(path.join(os.tmpdir(), 'towline-')), OUT = process.env.OUT || T, kids = [], electron = createRequire(import.meta.url)('electron'), t0 = Date.now(), sleep = ms => new Promise(r => setTimeout(r, ms)); let good = 0, bad = 0;

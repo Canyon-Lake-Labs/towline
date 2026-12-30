@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0 */
+/* SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0 */
 @font-face{font-family:"Inter";src:url("/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{--bg:#fff;--ink:#17191d;--soft:#525a66;--line:#d9dde3;--gold:#ffd21f;--goldink:#231c00;--dark:#14171c;--link:#0b57c2;--bad:#b3261e;color-scheme:light}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif}:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}a{color:var(--link)}img{max-width:100%;height:auto;display:block}h1{font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px}h2{font-size:28px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}h3{font-size:18px;margin:0 0 4px}p{margin:0 0 14px;max-width:66ch}

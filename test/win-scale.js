@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 // Only for the build machine: gives Windows a real 1920 x 1080 screen at the scaling asked for, as on most laptops. Usage: node test/win-scale.js 150
 'use strict';
 const koffi = require('koffi'), u = koffi.load('user32.dll'), STEPS = [100, 125, 150, 175, 200, 225, 250, 300], want = +process.argv[2];

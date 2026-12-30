@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 // Copyright (c) 2026 Canyon Lake Labs.
 // Towline's server: accounts, the meeting point, the relay's door, the website and the admin panel.
 // It never sees a connection code, a screen, a key press, the clipboard or a file: those are encrypted between the two apps.
@@ -181,7 +181,7 @@ wsr.on('connection', (ws, c) => {
 // ---- http
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8' };
 const files = dir => { const m = new Map(); for (const f of fs.readdirSync(path.join(__dirname, dir))) if (TYPES[path.extname(f)]) m.set('/' + f, { type: TYPES[path.extname(f)], body: fs.readFileSync(path.join(__dirname, dir, f)) }); return m; };
-const WEB = files('web'), PANEL = files('admin'); const PAGES = { '/': '/index.html', '/download': '/index.html', '/account': '/account.html', '/join': '/account.html', '/help': '/help.html', '/security': '/security.html' };
+const WEB = files('web'), PANEL = files('admin'); const PAGES = { '/': '/index.html', '/download': '/index.html', '/account': '/account.html', '/join': '/account.html', '/help': '/help.html', '/security': '/security.html', '/sunset': '/sunset.html' };
 const HEAD = { 'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'", 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Cross-Origin-Opener-Policy': 'same-origin', ...(HTTPS ? { 'Strict-Transport-Security': 'max-age=31536000' } : {}) };
 const NAME = HTTPS ? '__Host-towline' : 'towline', cookieOf = rq => (rq.headers.cookie || '').split(/; */).map(x => x.split('=')).find(x => x[0] === NAME)?.[1];
 const hostOf = rq => (rq.headers.host || '').replace(/:\d+$/, '').toLowerCase(), ipOf = rq => HTTPS ? line(rq.headers['cf-connecting-ip'], 60) || 'none' : rq.socket.remoteAddress;
@@ -192,6 +192,7 @@ const server = http.createServer({ requestTimeout: 20000, headersTimeout: 10000 
     const u = new URL(rq.url, 'http://x'), p = u.pathname; rq.ip = ipOf(rq); rq.admin = admin; rq.query = u.searchParams;
     if (!p.startsWith('/api/') && !p.startsWith('/admin/')) {
       if (!['GET', 'HEAD'].includes(rq.method)) { rs.writeHead(405, HEAD); return rs.end(); }
+      if (!admin && p === '/') { rs.writeHead(302, { ...HEAD, Location: '/sunset', 'Cache-Control': 'no-store', 'Content-Length': 0 }); return rs.end(); }
       const f = (admin ? PANEL : WEB).get(admin && p === '/' ? '/index.html' : !admin && PAGES[p] || p), g = f || (admin ? null : WEB.get('/404.html')); if (!g) { rs.writeHead(404, HEAD); return rs.end('Not found'); }
       rs.writeHead(f ? 200 : 404, { ...HEAD, 'Content-Type': g.type, 'Content-Length': g.body.length, 'Cache-Control': /\.(woff2|png)$/.test(p) ? 'public, max-age=86400' : 'no-cache' }); return rs.end(rq.method === 'HEAD' ? '' : g.body);
     }

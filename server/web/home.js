@@ -1,2 +1,2 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 (async () => { const v = document.getElementById('ver'); try { const { release: r } = await (await fetch('/api/release')).json(); if (!r) throw 0; for (const [i, k] of [['win', 'windows'], ['lin', 'linux']]) if (r[k]) { const a = document.getElementById(i); a.href = r[k].url; a.removeAttribute('aria-disabled'); a.append(`, ${Math.round(r[k].size / 1e6)} MB`); } v.textContent = `Version ${r.version}, for Windows 10 and 11 and for Linux, 64-bit.`; } catch { v.replaceChildren('Downloads are on ', Object.assign(document.createElement('a'), { href: 'https://github.com/Canyon-Lake-Labs/towline/releases', textContent: 'GitHub' }), '.'); } })();

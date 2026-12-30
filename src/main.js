@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 // Copyright (c) 2026 Canyon Lake Labs.
 'use strict';
 const { app, BrowserWindow, BaseWindow, View, ipcMain, session, desktopCapturer, screen, clipboard, ClipboardItem, nativeImage, dialog, shell, safeStorage, globalShortcut, utilityProcess, powerSaveBlocker, Menu, Tray, net: enet } = require('electron');

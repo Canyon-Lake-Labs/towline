@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 'use strict';
 const app = document.getElementById('app'), box = document.getElementById('box'), toast = document.getElementById('toast');
 const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); for (const x of k.flat(9)) if (x != null && x !== false) e.append(x); return e; };   // text only ever as text

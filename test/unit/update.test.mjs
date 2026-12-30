@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 import test from 'node:test'; import assert from 'node:assert/strict'; import crypto from 'node:crypto'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module'; const u = createRequire(import.meta.url)('../../src/update.js');
 test('newer', () => { assert(u.newer('0.10.0', '0.9.9') && u.newer('1.0.0', '0.9.9') && !u.newer('0.1.0', '0.1.0') && !u.newer('0.1.0', '0.2.0')); assert.throws(() => u.newer('1.0', '1.0.0')); });
 test('only our signature counts', () => { const k = crypto.generateKeyPairSync('ed25519'), pub = k.publicKey.export({ type: 'spki', format: 'pem' }), t = JSON.stringify({ app: 'towline', version: '0.2.0', files: {} }), s = crypto.sign(null, Buffer.from(t), k.privateKey).toString('base64'); assert.equal(u.checkManifest(t, s, pub).version, '0.2.0'); assert.throws(() => u.checkManifest(t, s)); assert.throws(() => u.checkManifest(t.replace('0.2.0', '9.9.9'), s, pub)); assert.throws(() => u.checkManifest(t, '', pub)); });

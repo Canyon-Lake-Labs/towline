@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CLL-RCP-NET-A3C-1.0
+// SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import crypto from 'node:crypto'; import { createRequire } from 'node:module';
 const { cleanPath, cleanName, Inbox, Outbox } = createRequire(import.meta.url)('../../src/files.js'), sha = b => crypto.createHash('sha256').update(b).digest('hex'), tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'tl-'));
 test('names: no way out of the folder, nothing Windows trips over', () => {

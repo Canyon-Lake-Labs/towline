@@ -1,0 +1,25 @@
+/* SPDX-License-Identifier: LicenseRef-CLL-PD0-A3C-1.0 */
+@font-face{font-family:"Inter";src:url("/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f5;--soft:#a3a3a3;--line:#262626;--btn:#fff;--btnink:#0a0a0a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 35%,#111 0,#000 48%,#000 100%);color:var(--ink);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.sunset{flex:1;display:grid;place-items:center;padding:64px 24px 48px}
+.notice{width:min(100%,640px);text-align:center}
+h1{margin:0 0 22px;font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.035em;font-weight:650}
+p{margin:0 auto 16px;max-width:58ch;color:var(--soft);font-size:clamp(15px,1.5vw,17px)}
+p a{color:#d8d8d8;text-underline-offset:3px;text-decoration-color:#525252}
+p a:hover{color:#fff;text-decoration-color:#fff}
+.button{display:inline-block;margin-top:18px;padding:11px 20px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 8px 30px rgba(255,255,255,.08);transition:transform .15s ease,background .15s ease}
+.button:hover{background:#e8e8e8;transform:translateY(-1px)}
+.button:active{transform:translateY(0)}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.handoff{margin:44px auto 0;padding-top:30px;border-top:1px solid var(--line);max-width:580px}
+.handoff h2{margin:0 0 14px;font-size:clamp(19px,2.4vw,23px);line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.handoff p{font-size:15px}
+.footer{padding:22px 24px 28px;border-top:1px solid var(--line);text-align:center}
+.footer p{margin:0 auto;max-width:72ch;color:#737373;font-size:12.5px;line-height:1.5}
+@media (max-width:520px){.sunset{padding:48px 20px 36px}.notice{text-align:left}.button{width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.button{transition:none}.button:hover{transform:none}}
